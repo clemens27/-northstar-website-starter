@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A simple, responsive website starter for small businesses." />
+    <title>Northstar — A clear start for your business</title>
+    <style>
+      :root {
+        --bg: #fbf8f3;
+        --surface: #f2ece1;
+        --ink: #1a1917;
+        --muted: #66615a;
+        --orange: #e86f3a;
+        --blue: #2b59c3;
+        --border: rgba(26, 25, 23, 0.12);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+      }
+
+      .section-wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 5rem 1.5rem;
+      }
+
+      .site-header {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+      }
+
+      .wordmark {
+        font-weight: 700;
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .wordmark span { color: var(--orange); }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+      .site-nav a {
+        text-decoration: none;
+        color: var(--ink);
+        font-size: 0.95rem;
+      }
+      .nav-cta {
+        padding: 0.55rem 1rem;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+      }
+
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.45rem 0.9rem;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 0 0 1rem;
+      }
+      .eyebrow-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--orange);
+      }
+
+      h1, h2 {
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin: 0;
+      }
+      h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+      h2 { font-size: clamp(2rem, 4vw, 3.2rem); }
+      em { font-style: italic; font-family: Georgia, serif; }
+
+      .hero-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 2rem;
+        margin: 2rem 0 3.5rem;
+      }
+      .hero-copy { max-width: 48ch; color: var(--muted); margin: 0; }
+      .round-link {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+
+      .hero-art {
+        position: relative;
+        height: 320px;
+        border-radius: 20px;
+        background: var(--surface);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .art-sun {
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        background: var(--orange);
+        position: absolute;
+        left: 15%;
+        top: 20%;
+      }
+      .art-orbit {
+        border: 1.5px solid var(--blue);
+        border-radius: 50%;
+        position: absolute;
+      }
+      .orbit-one { width: 260px; height: 260px; right: 12%; top: -40px; }
+      .orbit-two { width: 180px; height: 180px; right: 18%; bottom: -30px; }
+      .art-card {
+        position: relative;
+        z-index: 1;
+        background: var(--bg);
+        padding: 1.5rem 2rem;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        font-weight: 600;
+      }
+      .art-card small { color: var(--muted); font-weight: 400; }
+      .art-caption {
+        position: absolute;
+        bottom: 1rem;
+        right: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .service-list { margin-top: 3rem; border-top: 1px solid var(--border); }
+      .service-item {
+        display: grid;
+        grid-template-columns: 3rem 1fr auto;
+        align-items: start;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .service-number { color: var(--orange); font-weight: 600; }
+      .service-item h3 { margin: 0 0 0.35rem; font-size: 1.3rem; }
+      .service-item p { margin: 0; color: var(--muted); max-width: 55ch; }
+
+      .note-band { background: var(--surface); }
+      .note-inner { position: relative; }
+      .note { font-size: clamp(1.6rem, 3.5vw, 2.5rem); line-height: 1.25; margin: 0; }
+      .note-mark { position: absolute; right: 1.5rem; bottom: 4rem; font-size: 2rem; color: var(--blue); }
+
+      .contact-link {
+        display: inline-block;
+        margin: 2rem 0 4rem;
+        font-size: clamp(1.4rem, 3vw, 2.2rem);
+        color: var(--ink);
+        text-decoration: none;
+        border-bottom: 2px solid var(--orange);
+      }
+      footer {
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      @media (max-width: 700px) {
+        .menu-toggle { display: inline-block; }
+        .site-nav {
+          display: none;
+          position: absolute;
+          top: 100%;
+          left: 1.5rem;
+          right: 1.5rem;
+          background: var(--bg);
+          border: 1px solid var(--border);
+          border-radius: 12px;
+          padding: 1rem;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 1rem;
+          z-index: 10;
+        }
+        .site-nav.is-open { display: flex; }
+        .hero-bottom { flex-direction: column; align-items: flex-start; }
+        .service-item { grid-template-columns: 1fr; gap: 0.5rem; }
+        .service-arrow { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Northstar home">northstar<span>.</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero section-wrap">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> Independent studio · Your city</p>
+        <h1>Good work deserves<br /><em>a clear online home.</em></h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">We help thoughtful businesses find their voice, show what they do, and make it easy for the right people to get in touch.</p>
+          <a class="round-link" href="#services" aria-label="Explore our services">↓</a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Abstract shapes in warm orange and blue">
+          <div class="art-sun"></div><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-card"><span>MAKE IT<br />MATTER.</span><small>01 / 03</small></div>
+          <span class="art-caption">A little clarity goes a long way.</span>
+        </div>
+      </section>
+
+      <section id="services" class="services section-wrap">
+        <div class="section-heading"><p class="eyebrow">What we do</p><h2>Small team.<br /><em>Useful ideas.</em></h2></div>
+        <div class="service-list">
+          <article class="service-item"><span class="service-number">01</span><div><h3>Websites</h3><p>Clear, welcoming websites that make your next step obvious.</p></div><span class="service-arrow">↗</span></article>
+          <article class="service-item"><span class="service-number">02</span><div><h3>Brand direction</h3><p>A practical point of view for how your business looks and sounds.</p></div><span class="service-arrow">↗</span></article>
+          <article class="service-item"><span class="service-number">03</span><div><h3>Digital strategy</h3><p>Thoughtful choices about what to build, and what can wait.</p></div><span class="service-arrow">↗</span></article>
+        </div>
+      </section>
+
+      <section id="about" class="note-band"><div class="section-wrap note-inner"><p class="eyebrow">A good place to begin</p><p class="note">You don’t need a bigger story.<br />You need a <em>clearer way to tell it.</em></p><span class="note-mark" aria-hidden="true">✳</span></div></section>
+
+      <section id="contact" class="contact section-wrap">
+        <p class="eyebrow">Have a project in mind?</p><h2>Let’s make<br /><em>something useful.</em></h2>
